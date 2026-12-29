@@ -18,6 +18,9 @@ def test_add_annotated_field(mock_es_client):
         settings.TEST_INDEX
     ]['mappings']
     assert settings.TEST_FIELD_NAME in mapping['properties']
+    field = mapping['properties'][annotated_field_name()]
+    assert field['type'] == 'text'
+    assert field['index'] is False
 
 
 def test_add_filter_fields(mock_es_client):
@@ -26,7 +29,7 @@ def test_add_filter_fields(mock_es_client):
         settings.TEST_INDEX
     ]['mappings']
     for field in filter_field_mappings.values():
-        assert field in mapping['properties']
+        assert mapping['properties'][field]['type'] == 'keyword'
 
 
 def annotated_field_name():

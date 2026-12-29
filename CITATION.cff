@@ -20,12 +20,12 @@ identifiers:
     value: 10.5281/zenodo.17091567
 repository-code: 'https://github.com/CentreForDigitalHumanities/TextMiNER'
 abstract: >
-  A script to detect named entities and store them in an
-  Elasticsearch annotated_text field
+  A script to detect named entities and store annotated text
+  and entity keywords in Elasticsearch
 keywords:
   - text-mining
   - Textcavator
-  - spacy
+  - flair
   - elasticsearch
   - natural language processing
 license: MIT

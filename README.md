@@ -2,17 +2,14 @@
 
 [![DOI](https://zenodo.org/badge/712923989.svg)](https://doi.org/10.5281/zenodo.17091567)
 
-TextMiNER is a collection of scripts to perform named entity recognition (NER) in text, using the Python library [spaCy](https://spacy.io/). The detected named entities are saved in an Elasticsearch [annotated-text](https://www.elastic.co/guide/en/elasticsearch/plugins/8.10/mapper-annotated-text.html) field.
+TextMiNER uses Flair to recognize named entities in documents stored in Elasticsearch.
+It saves the annotated text in `<field_name>:ner`, a standard `text` field with `index` set to `false`.
+Separate `keyword` fields store the entities for filtering. These mappings require no additional Elasticsearch plugin.
 
 ## Requirements
 
 - Python 3.10 or newer
 - Elasticsearch 8 or newer
-- Elasticsearch's annotated-field plugin. To install, run:
-
-```bash
-sudo bin/elasticsearch-plugin install mapper-annotated-text
-```
 
 ## Docker
 
@@ -31,11 +28,11 @@ Before running the script, define your environment variables to set correct valu
 
 ### Run the script (without Docker)
 
-To analyze data from an Elasticsearch index with SpaCy, and save this data back into an annotated field, change to the `code` directory (`cd code`) and then run the following command:
+To annotate documents in an Elasticsearch index, change to the `code` directory (`cd code`) and run the following command:
 `python process_documents.py -i {index_name} -f {field_name} -l {language_code} -o {output_dir}`
 
 To run this for an English language corpus indexed as "test", which has text data saved in field "content", you could run
-`python process_documents.py -i test -f content -l english`
+`python process_documents.py -i test -f content -l en`
 
 ### Run the script locally (with Docker)
 
